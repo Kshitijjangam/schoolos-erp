@@ -12,3 +12,4 @@ apps/api/prisma/*.db
 .DS_Store
 test-results/
 playwright-report/
+infra/backups/dumps/

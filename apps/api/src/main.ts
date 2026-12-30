@@ -8,17 +8,22 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.use(helmet({ contentSecurityPolicy: false }));
+  app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.enableCors({
     origin: (origin, callback) => {
-      const allowed = (process.env.CORS_ORIGIN || 'http://localhost:3000').split(',').map((s) => s.trim());
-      if (!origin || allowed.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+      const clean = origin ? origin.replace(/\/+$/, '') : origin;
+      const allowed = (process.env.CORS_ORIGIN || 'http://localhost:3000')
+        .split(',')
+        .map((s) => s.trim().replace(/\/+$/, ''));
+      if (!clean || allowed.includes(clean) || clean.startsWith('http://localhost:') || clean.startsWith('http://127.0.0.1:')) {
         callback(null, true);
       } else {
         callback(null, false);
       }
     },
     credentials: true,
+    methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Institution-Id'],
   });
 
   app.setGlobalPrefix('api/v1');

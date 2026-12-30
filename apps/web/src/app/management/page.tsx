@@ -48,7 +48,7 @@ export default function ManagementDashboardPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data?.classStrength || []}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="className" tick={{ fontSize: 10 }} />
+                  <XAxis dataKey="className" interval={0} angle={-18} textAnchor="end" height={54} tick={{ fontSize: 10 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Bar dataKey="students" fill="#1E3A5F" radius={[4, 4, 0, 0]} />
@@ -63,7 +63,7 @@ export default function ManagementDashboardPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data?.teacherWorkload || []}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="name" tick={{ fontSize: 10 }} />
+                  <XAxis dataKey="name" interval={0} angle={-12} textAnchor="end" height={48} tick={{ fontSize: 10 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Bar dataKey="subjectAssignments" name="Assignments" fill="#0F766E" radius={[4, 4, 0, 0]} />

@@ -291,7 +291,7 @@ export default function ParentPortalPage() {
                     <ShieldCheck className="h-4 w-4 text-[#0F766E]" />
                     {t('parent.consentTitle')}
                   </CardTitle>
-                  <Button size="sm" variant="outline" onClick={handleConsentGrant}>
+                  <Button size="sm" variant="outline" className="shrink-0 whitespace-nowrap" onClick={handleConsentGrant}>
                     Confirm SMS Consent
                   </Button>
                 </div>

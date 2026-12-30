@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-2.5">
         {visibleNav.map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
@@ -151,7 +151,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                'flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                'flex items-center justify-between rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors',
                 active
                   ? 'bg-[#1E3A5F]/10 text-[#1E3A5F]'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900',
@@ -171,17 +171,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-slate-100 p-4">
-        <div className="mb-3 rounded-lg bg-slate-50 p-3">
+      <div className="border-t border-slate-100 p-3">
+        <div className="mb-2 rounded-lg bg-slate-50 p-2.5">
           <p className="truncate text-xs font-semibold text-slate-900">{user.fullName}</p>
           <p className="truncate text-[11px] text-slate-500">{user.email}</p>
-          <div className="mt-1.5">
+          <div className="mt-1">
             <Badge tone="teal">{user.primaryRole.replace(/_/g, ' ')}</Badge>
           </div>
         </div>
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-red-50 hover:text-red-700"
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-red-50 hover:text-red-700"
         >
           <LogOut className="h-4 w-4" />
           {t('nav.logout')}
