@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchoolOS — Interactive 3-Portal School & Junior College ERP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Cpath d='M18 20.5C18 19.12 19.12 18 20.5 18H30c2.2 0 4 1.8 4 4v24c0-1.66-1.34-3-3-3H20.5A2.5 2.5 0 0 1 18 40.5v-20Z' fill='%23fff'/%3E%3Cpath d='M46 20.5C46 19.12 44.88 18 43.5 18H34c-2.2 0-4 1.8-4 4v24c0-1.66 1.34-3 3-3h10.5a2.5 2.5 0 0 0 2.5-2.5v-20Z' fill='%2399F6E4'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #1e3a5f;
+      --navy-dark: #162b46;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --emerald: #10b981;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --sky: #0369a1;
+      --sky-soft: #f0f9ff;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    body.dark-dev { background: #0f172a; color: #f1f5f9; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      height: 62px; display: flex; align-items: center;
+      background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar.teal { border-bottom-color: #ccfbf1; }
+    .topbar.navy { background: var(--navy); border-bottom-color: #162b46; color: #fff; }
+    .topbar.dark { background: #0b1120; border-bottom-color: #1e293b; color: #f8fafc; }
+    .topbar-inner { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; }
+    .brand-icon.teal { background: var(--teal); }
+    .brand-icon.dark { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #34d399; }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; opacity: 0.72; }
+
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-toggle { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; font-size: 11px; }
+    .lang-toggle.dark { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); }
+    .lang-toggle button { border: 0; background: transparent; padding: 4px 8px; border-radius: 6px; font-weight: 600; cursor: pointer; color: #64748b; }
+    .lang-toggle.dark button { color: rgba(255,255,255,0.75); }
+    .lang-toggle button.active { background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0d625c; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-outline { background: #fff; border-color: var(--border); color: #334155; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-ghost-dark { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: #e2e8f0; }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.15); }
+    .btn-danger-soft { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.3); color: #fca5a5; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .badge-teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .badge-blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+    .badge-green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .badge-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .badge-red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .badge-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .badge-dark-green { background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
+    .badge-dark-sky { background: rgba(56,189,248,0.12); color: #7dd3fc; border-color: rgba(56,189,248,0.3); }
+    .badge-dark-amber { background: rgba(245,158,11,0.12); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-dark { background: #111c2f; border: 1px solid #1e293b; border-radius: var(--radius); }
+    .card-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-dark .card-head { border-bottom-color: #1e293b; }
+    .card-title { font-size: 13px; font-weight: 700; }
+    .card-body { padding: 18px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 960px) { .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-3, .grid-2, .grid-4, .grid-5 { grid-template-columns: 1fr; } }
+
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .card-dark .stat-label { color: #94a3b8; }
+    .stat-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .card-dark .stat-sub { color: #64748b; }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn {
+      white-space: nowrap; padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: #475569; cursor: pointer;
+    }
+    .tab-btn.active.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .tab-btn.active.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.dark { background: #111c2f; border-color: #1e293b; color: #94a3b8; }
+    .tab-btn.dark.active { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+
+    .portal-bar { height: 5px; width: 100%; border-radius: 12px 12px 0 0; }
+    .hub-hero { text-align: center; max-width: 680px; margin: 36px auto 28px; }
+    .hub-hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; margin-top: 10px; }
+    .hub-hero p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+    .banner-teal {
+      background: var(--teal); color: #fff; border-radius: 16px; padding: 22px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th { padding: 9px 10px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 11px; }
+    .card-dark th { color: #94a3b8; border-bottom-color: #1e293b; }
+    td { padding: 10px; border-bottom: 1px solid #f1f5f9; }
+    .card-dark td { border-bottom-color: #1e293b; }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      font-size: 12px; background: #fff; color: var(--text);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60; max-width: 380px;
+      background: #0f172a; color: #f8fafc; padding: 11px 16px; border-radius: 10px;
+      font-size: 12px; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      border-left: 4px solid #10b981;
+    }
+    .disclosure {
+      margin-top: 28px; padding: 14px 18px; border-radius: 10px; font-size: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+    }
+    .disclosure.dark { background: #111c2f; border-color: #1e293b; color: #94a3b8; }
+    .pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .att-btn { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
+    .att-btn.sel-PRESENT { background: #059669; border-color: #059669; color: #fff; }
+    .att-btn.sel-ABSENT { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .att-btn.sel-LATE { background: #d97706; border-color: #d97706; color: #fff; }
+    .att-btn.sel-EXCUSED { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .perm-chip { font-family: ui-monospace, monospace; font-size: 10px; padding: 2px 6px; border-radius: 5px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: #fff; color: #0f172a; border-radius: 14px; width: 100%; max-width: 440px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast-root"></div>
+  <div id="modal-root"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        hubTitle: "Choose Your SchoolOS Workspace",
+        hubSub: "Parents' Association English School & Junior College, Satara, Maharashtra — one shared architecture with three dedicated portals.",
+        side1Title: "Parent & Student Portal",
+        side1Desc: "Mobile-first workspace for parents, school students & FYJC/SYJC Science learners.",
+        side2Title: "Faculty & College Admin Desk",
+        side2Desc: "Operational command center for teachers, office staff, accounts, principal & management.",
+        side3Title: "Developer & Super Admin Console",
+        side3Desc: "Engineering control plane for multi-tenant SaaS, live telemetry, RBAC & API observability.",
+        openFamily: "Open Family Portal",
+        openStaff: "Open Staff Operations Desk",
+        openDev: "Open Developer Console",
+        switchSide: "All 3 Portals",
+        announcements: "Announcements & Circulars",
+        feesTitle: "Fee Demands & Receipts",
+        payTest: "Pay Now (Test Mode)",
+      },
+      mr: {
+        hubTitle: "तुमचे SchoolOS कार्यक्षेत्र निवडा",
+        hubSub: "पॅरेंट्स असोसिएशन इंग्लिश स्कूल आणि ज्युनिअर कॉलेज, सातारा — एकाच आर्किटेक्चरवर तीन स्वतंत्र पोर्टल.",
+        side1Title: "पालक व विद्यार्थी पोर्टल",
+        side1Desc: "पालक, शालेय विद्यार्थी व इ. ११/१२ विज्ञान विद्यार्थ्यांसाठी मोबाइल-फ्रेंडली पोर्टल.",
+        side2Title: "शिक्षक व महाविद्यालय प्रशासन कक्ष",
+        side2Desc: "शिक्षक, कार्यालयीन कर्मचारी, लेखा विभाग व प्राचार्यांसाठी कार्यप्रणाली डॅशबोर्ड.",
+        side3Title: "डेव्हलपर व सुपर ॲडमिन कन्सोल",
+        side3Desc: "मल्टी-टेनंट SaaS, डेटाबेस टेलीमेट्री, RBAC आणि ऑडिट लॉग्स नियंत्रण पॅनेल.",
+        openFamily: "पालक पोर्टल उघडा",
+        openStaff: "प्रशासन कक्ष उघडा",
+        openDev: "डेव्हलपर कन्सोल उघडा",
+        switchSide: "सर्व ३ पोर्टल",
+        announcements: "परिपत्रके व सूचना",
+        feesTitle: "शुल्क व अपरिवर्तनीय पावत्या",
+        payTest: "शुल्क भरा (चाचणी)",
+      }
+    };
+
+    // Shared reactive client-side state (changes in one side immediately reflect in the others!)
+    const state = {
+      route: "hub", // hub | family | staff | dev
+      lang: "en",
+      familyMode: "parent", // parent | student
+      familyTab: "overview", // overview | attendance | fees | academics
+      selectedStudentId: "s1",
+      staffTab: "overview", // overview | attendance | marks | students | accounts | analytics
+      devTab: "telemetry", // telemetry | tenants | rbac | sessions | audit | events | api
+      toast: null,
+      modal: null,
+      studentSearch: "",
+      students: [
+        { id: "s1", adm: "PAES-2026-0101", name: "Rohan Deshpande", cls: "Standard VIII", div: "A", roll: "01", blood: "O+", gr: "GR-4521", teacher: "Anjali Kulkarni", route: "RT-01 Powai Naka — Shahunagar", stop: "Godoli Chowk", vehicle: "MH-11-SC-2041", guardians: ["Suresh Deshpande (Father)", "Kavita Deshpande (Mother)"], consent: "GRANTED", isJr: false, marks: { Math: 91, Science: 89 } },
+        { id: "s2", adm: "PAES-2026-0102", name: "Ananya Deshpande", cls: "Std XI — FYJC Science", div: "A", roll: "01", blood: "A+", gr: "GR-3892", teacher: "Prof. Vikram Jadhav", route: "RT-01 Powai Naka — Shahunagar", stop: "Godoli Chowk", vehicle: "MH-11-SC-2041", guardians: ["Suresh Deshpande (Father)", "Kavita Deshpande (Mother)"], consent: "GRANTED", isJr: true, marks: { Physics: 84, Chemistry: 81 } },
+        { id: "s3", adm: "PAES-2026-0103", name: "Omkar Bhosale", cls: "Standard VIII", div: "A", roll: "02", blood: "B+", gr: "GR-4522", teacher: "Anjali Kulkarni", route: "Self", stop: "—", vehicle: "—", guardians: ["Rajesh Bhosale (Father)"], consent: "PENDING", isJr: false, marks: { Math: 78, Science: 78 } },
+        { id: "s4", adm: "PAES-2026-0104", name: "Tanvi Pawar", cls: "Standard VIII", div: "A", roll: "03", blood: "AB+", gr: "GR-4523", teacher: "Anjali Kulkarni", route: "Self", stop: "—", vehicle: "—", guardians: ["Manisha Pawar (Mother)"], consent: "GRANTED", isJr: false, marks: { Math: 86, Science: 82 } },
+        { id: "s5", adm: "PAES-2026-0105", name: "Siddharth Chavan", cls: "Std XI — FYJC Science", div: "A", roll: "02", blood: "O-", gr: "GR-3893", teacher: "Prof. Vikram Jadhav", route: "Self", stop: "—", vehicle: "—", guardians: ["Mahesh Chavan (Father)"], consent: "GRANTED", isJr: true, marks: { Physics: 76, Chemistry: 79 } },
+        { id: "s6", adm: "PAES-2026-0106", name: "Prachi Kadam", cls: "Standard V", div: "A", roll: "01", blood: "A+", gr: "GR-5104", teacher: "Anjali Kulkarni", route: "Self", stop: "—", vehicle: "—", guardians: ["Deepak Kadam (Father)"], consent: "GRANTED", isJr: false, marks: { Math: 90, English: 88 } },
+      ],
+      attendance: {
+        s1: [{ date: "2026-12-29", status: "PRESENT" }, { date: "2026-12-26", status: "PRESENT" }, { date: "2026-12-24", status: "LATE" }, { date: "2026-12-23", status: "PRESENT" }, { date: "2026-12-22", status: "PRESENT" }],
+        s2: [{ date: "2026-12-29", status: "PRESENT" }, { date: "2026-12-26", status: "PRESENT" }, { date: "2026-12-24", status: "PRESENT" }, { date: "2026-12-23", status: "PRESENT" }],
+      },
+      draftRegister: { s1: "PRESENT", s3: "PRESENT", s4: "PRESENT" },
+      journals: [
+        { id: "j1", no: 1, title: "Vernier Calipers & Micrometer Screw Gauge", status: "CERTIFIED", marks: "9.5/10", remark: "Neat diagrams and accurate readings." },
+        { id: "j2", no: 2, title: "Verification of Parallelogram Law of Forces", status: "SUBMITTED", marks: "—", remark: "Pending certification" },
+        { id: "j3", no: 3, title: "Simple Pendulum — Determination of g", status: "PENDING", marks: "—", remark: "Submit before next Tuesday lab slot" },
+      ],
+      homework: [
+        { sid: "s1", subject: "Mathematics", title: "Linear Equations — Practice Set 4.2", desc: "Solve Q1 to Q8 neatly in the homework notebook.", due: "2027-01-03" },
+        { sid: "s1", subject: "General Science", title: "Cell Structure Labelled Diagram", desc: "Draw and label plant and animal cell in your journal.", due: "2027-01-05" },
+        { sid: "s2", subject: "Physics", title: "Laws of Motion Numericals", desc: "Complete worksheet problems #1–#10 before next lecture.", due: "2027-01-04" },
+      ],
+      leaves: [
+        { sid: "s1", range: "2026-12-10 → 2026-12-11", reason: "Family function in Pune", status: "APPROVED" }
+      ],
+      ledgers: [
+        { id: "l1", code: "FEE-2026-00001", sid: "s1", title: "Term 1 Tuition & Lab Fee — Std VIII", total: 21500, paid: 21500, due: "2026-07-15", status: "PAID" },
+        { id: "l2", code: "FEE-2026-00002", sid: "s1", title: "Term 2 Tuition Fee — Std VIII", total: 18000, paid: 0, due: "2027-01-15", status: "PENDING" },
+        { id: "l3", code: "FEE-2026-00003", sid: "s2", title: "FYJC Science Term 2 Tuition & Lab Fee", total: 24500, paid: 0, due: "2027-01-20", status: "PENDING" },
+      ],
+      receipts: [
+        { no: "RCP-2026-00001", sid: "s1", title: "Term 1 Tuition & Lab Fee — Std VIII", amount: 21500, date: "2026-07-10", method: "UPI (TEST_MODE)" }
+      ],
+      announcements: [
+        { cat: "CIRCULAR", enT: "Winter Term Resumes & Annual Science Exhibition", mrT: "हिवाळी सत्र प्रारंभ व वार्षिक विज्ञान प्रदर्शन", enB: "Classes resume on 2 January 2027. Science Exhibition registrations close on 10 January.", mrB: "२ जानेवारी २०२७ पासून नियमित वर्ग सुरू होतील. विज्ञान प्रदर्शनासाठी १० जानेवारीपर्यंत नोंदणी करावी." },
+        { cat: "FEE", enT: "Term 2 Fee Instalment Schedule", mrT: "सत्र २ शुल्क भरण्याचे वेळापत्रक", enB: "Parents can pay Term 2 fees inside the Family Portal with instant immutable receipt generation.", mrB: "पालक पोर्टलवरून शुल्क भरून तात्काळ पावती डाउनलोड करू शकतात." }
+      ],
+      tenants: [
+        { code: "PAES-SATARA", name: "Parents' Association English School & Junior College", city: "Satara, Maharashtra", students: 6, teachers: 3, users: 14, status: "ACTIVE" }
+      ],
+      sessions: [
+        { id: "ses_8a1f9c2d", name: "Aarav Kulkarni (Super Admin)", email: "superadmin@schoolos.demo", ip: "127.0.0.1", at: "13:02 IST" },
+        { id: "ses_4b7e2a10", name: "Dr. Rajesh Patil (Principal)", email: "principal@schoolos.demo", ip: "127.0.0.1", at: "12:58 IST" },
+        { id: "ses_2c9d7e31", name: "Suresh Deshpande (Parent)", email: "parent@schoolos.demo", ip: "127.0.0.1", at: "12:55 IST" },
+      ],
+      auditLogs: [
+        { time: "13:02:14", tenant: "PAES-SATARA", actor: "superadmin@schoolos.demo", action: "DEV_CONSOLE_ACCESSED", entity: "System" },
+        { time: "12:55:42", tenant: "PAES-SATARA", actor: "parent@schoolos.demo", action: "AUTH_LOGIN_SUCCESS", entity: "Session" },
+        { time: "12:51:18", tenant: "PAES-SATARA", actor: "accounts@schoolos.demo", action: "PAYMENT_VERIFIED_AND_RECEIPTED", entity: "Payment" },
+        { time: "12:49:05", tenant: "PAES-SATARA", actor: "teacher@schoolos.demo", action: "ATTENDANCE_MARKED", entity: "AttendanceSession" },
+      ],
+      events: [
+        { type: "CALLBACK_VERIFIED", student: "Rohan Deshpande", ok: true, time: "12:51 IST" },
+        { type: "INITIATED", student: "Rohan Deshpande", ok: false, time: "12:51 IST" },
+      ],
+      roles: [
+        { code: "SUPER_ADMIN", users: 1, perms: ["super_admin.all", "institution.write", "students.export", "audit.read", "payments.reconcile", "refunds.approve", "results.publish", "ai.review", "+31 more"] },
+        { code: "MANAGEMENT", users: 1, perms: ["reports.read", "reports.export", "fees.read", "attendance.read", "exams.read", "audit.read", "ai.review", "+11 more"] },
+        { code: "PRINCIPAL", users: 1, perms: ["institution.write", "students.write", "teachers.write", "results.publish", "leave.approve", "announcements.publish", "ai.review", "+23 more"] },
+        { code: "ADMIN", users: 1, perms: ["students.write", "parents.write", "academics.write", "exams.write", "operations.write", "consent.manage", "+23 more"] },
+        { code: "ACCOUNTS", users: 1, perms: ["fees.read", "fees.write", "payments.initiate", "payments.reconcile", "refunds.approve", "reports.export", "+6 more"] },
+        { code: "TEACHER", users: 3, perms: ["attendance.mark", "homework.write", "marks.enter", "leave.approve", "comms.write", "ai.draft", "+9 more"] },
+        { code: "PARENT", users: 4, perms: ["students.read", "attendance.read", "leave.apply", "homework.read", "fees.read", "payments.initiate", "+6 more"] },
+        { code: "STUDENT", users: 2, perms: ["academics.read", "attendance.read", "homework.read", "homework.submit", "exams.read", "operations.read", "+3 more"] },
+      ],
+      endpoints: [
+        ["GET", "/api/v1/health", "Public", "Service & PostgreSQL liveness check"],
+        ["POST", "/api/v1/auth/login", "Public", "JWT + refresh session + TOTP MFA"],
+        ["GET", "/api/v1/people/students/my-children", "PARENT", "Parent-scoped sibling wards list"],
+        ["POST", "/api/v1/attendance/sessions", "TEACHER/ADMIN", "Upsert daily register + audit trail"],
+        ["POST", "/api/v1/exams/:examId/publish", "ADMIN/PRINCIPAL", "Publish report cards & notify guardians"],
+        ["POST", "/api/v1/finance/payments/verify", "PARENT/ACCOUNTS", "HMAC-SHA256 verification + receipt"],
+        ["GET", "/api/v1/analytics/management-dashboard", "reports.read", "Live KPIs & Recharts data"],
+        ["GET", "/api/v1/analytics/dev-console", "SUPER_ADMIN", "Telemetry, DB counts & RBAC matrix"],
+      ]
+    };
+
+    const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+    const t = k => I18N[state.lang][k] || k;
+    const nowTime = () => new Date().toLocaleTimeString("en-IN", { hour12: false });
+
+    function notify(msg) {
+      state.toast = msg;
+      renderToast();
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { state.toast = null; renderToast(); }, 3800);
+    }
+
+    function addAudit(actor, action, entity) {
+      state.auditLogs.unshift({ time: nowTime(), tenant: "PAES-SATARA", actor, action, entity });
+    }
+
+    function go(route) {
+      state.route = route;
+      document.body.className = route === "dev" ? "dark-dev" : "";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLang(l) { state.lang = l; render(); }
+
+    function gradeFor(score) {
+      if (score >= 90) return "A+";
+      if (score >= 80) return "A";
+      if (score >= 70) return "B+";
+      if (score >= 60) return "B";
+      if (score >= 50) return "C";
+      return "D";
+    }
+
+    function payLedger(ledgerId) {
+      const l = state.ledgers.find(x => x.id === ledgerId);
+      if (!l || l.status === "PAID") return;
+      const amt = l.total - l.paid;
+      l.paid = l.total;
+      l.status = "PAID";
+      const rno = `RCP-2026-${String(state.receipts.length + 1).padStart(5, "0")}`;
+      const st = state.students.find(s => s.id === l.sid);
+      state.receipts.unshift({ no: rno, sid: l.sid, title: l.title, amount: amt, date: "2026-12-30", method: "UPI (TEST_MODE HMAC OK)" });
+      state.events.unshift({ type: "CALLBACK_VERIFIED", student: st?.name || "Student", ok: true, time: nowTime().slice(0,5) + " IST" });
+      addAudit("parent@schoolos.demo", "PAYMENT_VERIFIED_AND_RECEIPTED", "Payment");
+      notify(`Payment confirmed (TEST_MODE)! Receipt ${rno} issued.`);
+      render();
+    }
+
+    function submitJournal(jid) {
+      const j = state.journals.find(x => x.id === jid);
+      if (!j) return;
+      j.status = "SUBMITTED";
+      j.remark = "Submitted just now — awaiting lab teacher certification";
+      addAudit("student.jr@schoolos.demo", "PRACTICAL_JOURNAL_SUBMITTED", "PracticalJournal");
+      notify(`Journal #${j.no} submitted for Physics Lab certification.`);
+      render();
+    }
+
+    function saveAttendance() {
+      const today = "2026-12-30";
+      Object.entries(state.draftRegister).forEach(([sid, status]) => {
+        if (!state.attendance[sid]) state.attendance[sid] = [];
+        const existing = state.attendance[sid].find(x => x.date === today);
+        if (existing) existing.status = status;
+        else state.attendance[sid].unshift({ date: today, status });
+      });
+      addAudit("teacher@schoolos.demo", "ATTENDANCE_MARKED", "AttendanceSession");
+      notify(`Attendance saved for ${today}. Check Side 1 (Family) & Side 3 (Audit Stream)!`);
+      render();
+    }
+
+    function revokeSession(id) {
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      addAudit("superadmin@schoolos.demo", "SESSION_FORCE_REVOKED", "Session");
+      notify(`Revoked active session ${id}.`);
+      render();
+    }
+
+    function openLeaveModal() {
+      state.modal = "leave";
+      renderModal();
+    }
+    function openStudentModal() {
+      state.modal = "student";
+      renderModal();
+    }
+    function openTenantModal() {
+      state.modal = "tenant";
+      renderModal();
+    }
+    function closeModal() {
+      state.modal = null;
+      renderModal();
+    }
+
+    function renderBarChart(items, color, unitLabel) {
+      const max = Math.max(...items.map(i => i.val), 1);
+      return `<div style="display:flex;align-items:flex-end;gap:12px;height:190px;padding:18px 8px 6px;border-bottom:1px solid #e2e8f0;">
+        ${items.map(i => {
+          const h = Math.max(10, Math.round((i.val / max) * 140));
+          return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;">
+            <span style="font-size:11px;font-weight:700;color:#334155;">${i.val}</span>
+            <div style="width:100%;max-width:48px;height:${h}px;background:${color};border-radius:6px 6px 0 0;transition:height .25s;" title="${i.label}: ${i.val} ${unitLabel}"></div>
+            <span style="font-size:10px;color:#64748b;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${i.label}</span>
+          </div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    function renderHub() {
+      return `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="brand" onclick="go('hub')">
+              <div class="brand-icon">S</div>
+              <div>
+                <div class="brand-title">SchoolOS</div>
+                <div class="brand-sub">Parents' Association English School &amp; Junior College, Satara</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lang-toggle">
+                <button class="${state.lang==='en'?'active':''}" onclick="setLang('en')">EN</button>
+                <button class="${state.lang==='mr'?'active':''}" onclick="setLang('mr')">मराठी</button>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://github.com/Kshitijjangam/schoolos-erp" target="_blank" rel="noreferrer">GitHub Repo</a>
+            </div>
+          </div>
+        </header>
+
+        <main class="container" style="padding-bottom:48px;">
+          <div class="hub-hero">
+            <span class="badge badge-teal">Live Interactive 3-Portal Demo • GitHub Pages</span>
+            <h1>${t("hubTitle")}</h1>
+            <p>${t("hubSub")}</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="display:flex;flex-direction:column;overflow:hidden;">
+              <div class="portal-bar" style="background:var(--teal);"></div>
+              <div class="card-body" style="display:flex;flex-direction:column;flex:1;gap:12px;">
+                <div class="row" style="justify-content:space-between;">
+                  <div class="brand-icon teal" style="width:40px;height:40px;">F</div>
+                  <span class="badge badge-teal">Side 1 • Family</span>
+                </div>
+                <div>
+                  <h2 style="font-size:17px;font-weight:700;">${t("side1Title")}</h2>
+                  <p style="font-size:12px;color:var(--muted);margin-top:4px;">${t("side1Desc")}</p>
+                </div>
+                <ul style="font-size:12px;color:#334155;padding-left:16px;flex:1;display:flex;flex-direction:column;gap:5px;">
+                  <li>Sibling switcher (Rohan &amp; Ananya)</li>
+                  <li>Parent View / Student View toggle</li>
+                  <li>FYJC Science lab journals &amp; HSC status</li>
+                  <li>Online fee payment &amp; instant receipt</li>
+                </ul>
+                <button class="btn btn-teal" style="width:100%;padding:10px;" onclick="go('family')">${t("openFamily")} →</button>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;overflow:hidden;">
+              <div class="portal-bar" style="background:var(--navy);"></div>
+              <div class="card-body" style="display:flex;flex-direction:column;flex:1;gap:12px;">
+                <div class="row" style="justify-content:space-between;">
+                  <div class="brand-icon" style="width:40px;height:40px;">A</div>
+                  <span class="badge badge-blue">Side 2 • Staff &amp; Admin</span>
+                </div>
+                <div>
+                  <h2 style="font-size:17px;font-weight:700;">${t("side2Title")}</h2>
+                  <p style="font-size:12px;color:var(--muted);margin-top:4px;">${t("side2Desc")}</p>
+                </div>
+                <ul style="font-size:12px;color:#334155;padding-left:16px;flex:1;display:flex;flex-direction:column;gap:5px;">
+                  <li>Live Attendance Register (syncs with Side 1!)</li>
+                  <li>Exam marks entry &amp; auto grade calc</li>
+                  <li>Student SIS directory &amp; admissions</li>
+                  <li>Accounts ledger &amp; analytics bar charts</li>
+                </ul>
+                <button class="btn btn-primary" style="width:100%;padding:10px;" onclick="go('staff')">${t("openStaff")} →</button>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;overflow:hidden;">
+              <div class="portal-bar" style="background:#0f172a;"></div>
+              <div class="card-body" style="display:flex;flex-direction:column;flex:1;gap:12px;">
+                <div class="row" style="justify-content:space-between;">
+                  <div class="brand-icon dark" style="width:40px;height:40px;background:#0f172a;border-color:#0f172a;">&gt;_</div>
+                  <span class="badge badge-slate">Side 3 • Developer</span>
+                </div>
+                <div>
+                  <h2 style="font-size:17px;font-weight:700;">${t("side3Title")}</h2>
+                  <p style="font-size:12px;color:var(--muted);margin-top:4px;">${t("side3Desc")}</p>
+                </div>
+                <ul style="font-size:12px;color:#334155;padding-left:16px;flex:1;display:flex;flex-direction:column;gap:5px;">
+                  <li>Live telemetry &amp; table row counters</li>
+                  <li>SaaS tenant onboarding console</li>
+                  <li>8-role RBAC permission matrix</li>
+                  <li>Real-time audit stream &amp; session revoker</li>
+                </ul>
+                <button class="btn btn-dark" style="width:100%;padding:10px;" onclick="go('dev')">${t("openDev")} →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="disclosure">
+            <span><strong>Interactive Frontend Preview (GitHub Pages):</strong> Changes you make (payments, attendance, journals, new students/tenants) sync live across all 3 portals using synthetic client-side state. Full NestJS 11 + Next.js 15 + PostgreSQL 16 source code is on <a href="https://github.com/Kshitijjangam/schoolos-erp" target="_blank" rel="noreferrer" style="color:var(--navy);font-weight:600;text-decoration:underline;">GitHub</a>.</span>
+            <span class="badge badge-green">Zero Setup Required</span>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderFamily() {
+      const wards = state.students.filter(s => s.id === "s1" || s.id === "s2");
+      const st = state.students.find(s => s.id === state.selectedStudentId) || wards[0];
+      const att = state.attendance[st.id] || [];
+      const present = att.filter(a => a.status === "PRESENT").length;
+      const late = att.filter(a => a.status === "LATE").length;
+      const attPct = att.length ? Math.round(((present + late) / att.length) * 1000) / 10 : 100;
+      const myLedgers = state.ledgers.filter(l => l.sid === st.id);
+      const myReceipts = state.receipts.filter(r => r.sid === st.id);
+      const pending = myLedgers.reduce((s, l) => s + Math.max(0, l.total - l.paid), 0);
+      const myHw = state.homework.filter(h => h.sid === st.id);
+      const myLeaves = state.leaves.filter(l => l.sid === st.id);
+      const avgScore = Math.round(Object.values(st.marks).reduce((a, b) => a + b, 0) / Object.keys(st.marks).length);
+
+      return `
+        <header class="topbar teal">
+          <div class="topbar-inner">
+            <div class="brand" onclick="go('hub')">
+              <div class="brand-icon teal">F</div>
+              <div>
+                <div class="brand-title">Family &amp; Campus Portal <span class="badge badge-teal" style="margin-left:6px;">SIDE 1</span></div>
+                <div class="brand-sub">PAES Satara • Parents &amp; Students</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lang-toggle">
+                <button class="${state.familyMode==='parent'?'active':''}" onclick="state.familyMode='parent';render()">Parent View</button>
+                <button class="${state.familyMode==='student'?'active':''}" onclick="state.familyMode='student';render()">Student View</button>
+              </div>
+              <div class="lang-toggle">
+                <button class="${state.lang==='en'?'active':''}" onclick="setLang('en')">EN</button>
+                <button class="${state.lang==='mr'?'active':''}" onclick="setLang('mr')">मराठी</button>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="go('hub')">${t("switchSide")}</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container" style="padding:22px 20px 44px;display:flex;flex-direction:column;gap:18px;">
+          <div class="banner-teal">
+            <div>
+              <div style="font-size:11px;opacity:0.85;font-weight:600;">${state.familyMode==='parent'?'Parent & Guardian Workspace':'Student & Junior College Workspace'}</div>
+              <h1 style="font-size:24px;font-weight:700;margin-top:2px;">${st.name}</h1>
+              <div style="font-size:12px;opacity:0.9;margin-top:2px;">${st.cls} • Div ${st.div} • Roll ${st.roll} • ${st.adm}</div>
+            </div>
+            <div class="row">
+              ${wards.map(w => `
+                <button class="btn btn-sm" style="${st.id===w.id?'background:#fff;color:var(--teal);':'background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);'}" onclick="state.selectedStudentId='${w.id}';render()">
+                  ${w.name}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card card-body"><div class="stat-label">Attendance</div><div class="stat-val">${attPct}%</div><div class="stat-sub">${present}P • ${late}L • ${att.length-present-late}A</div></div>
+            <div class="card card-body"><div class="stat-label">Homework Due</div><div class="stat-val">${myHw.length}</div><div class="stat-sub">Active class diary</div></div>
+            <div class="card card-body"><div class="stat-label">${state.familyMode==='parent'?'Pending Fees':'Lab Batches'}</div><div class="stat-val">${state.familyMode==='parent'?inr(pending):(st.isJr?'1':'0')}</div><div class="stat-sub">${state.familyMode==='parent'?'HMAC TEST_MODE':'FYJC Science Physics'}</div></div>
+            <div class="card card-body"><div class="stat-label">Latest Result</div><div class="stat-val">${avgScore}%</div><div class="stat-sub">Grade ${gradeFor(avgScore)}</div></div>
+          </div>
+
+          <div class="tabs">
+            ${[["overview","Overview"],["attendance","Attendance & Leave"],["fees",t("feesTitle")],["academics",st.isJr?"Jr. College Labs & Results":"Results & Homework"]].map(([id,lbl]) =>
+              `<button class="tab-btn teal ${state.familyTab===id?'active':''}" onclick="state.familyTab='${id}';render()">${lbl}</button>`
+            ).join("")}
+          </div>
+
+          ${state.familyTab === "overview" ? `
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><span class="card-title">Ward Profile &amp; Authorized Guardians</span><span class="badge badge-green">DPDP ${st.consent}</span></div>
+                <div class="card-body" style="font-size:12px;display:flex;flex-direction:column;gap:10px;">
+                  <div class="grid-2" style="background:#f8fafc;padding:12px;border-radius:8px;gap:8px;">
+                    <div><span style="color:var(--muted);">Class Teacher</span><div style="font-weight:600;">${st.teacher}</div></div>
+                    <div><span style="color:var(--muted);">GR / Blood</span><div style="font-weight:600;">${st.gr} • ${st.blood}</div></div>
+                    <div style="grid-column:span 2;"><span style="color:var(--muted);">Transport</span><div style="font-weight:600;">${st.route} (${st.stop})</div></div>
+                  </div>
+                  ${st.guardians.map(g => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;"><span>${g}</span><span class="badge badge-teal">Verified</span></div>`).join("")}
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><span class="card-title">${t("announcements")}</span></div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
+                  ${state.announcements.map(a => `
+                    <div style="padding:12px;border:1px solid var(--border);border-radius:8px;background:#f8fafc;">
+                      <div class="row" style="justify-content:space-between;margin-bottom:4px;"><strong>${state.lang==='mr'?a.mrT:a.enT}</strong><span class="badge badge-blue">${a.cat}</span></div>
+                      <p style="color:#475569;">${state.lang==='mr'?a.mrB:a.enB}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.familyTab === "attendance" ? `
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><span class="card-title">Daily Attendance History</span><button class="btn btn-teal btn-sm" onclick="openLeaveModal()">Apply Leave</button></div>
+                <div class="card-body table-wrap">
+                  <table><thead><tr><th>Date</th><th>Session</th><th>Status</th></tr></thead><tbody>
+                    ${att.map(a => `<tr><td class="mono">${a.date}</td><td>DAILY</td><td><span class="badge ${a.status==='PRESENT'?'badge-green':a.status==='ABSENT'?'badge-red':'badge-amber'}">${a.status}</span></td></tr>`).join("")}
+                  </tbody></table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><span class="card-title">Leave Applications</span></div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                  ${myLeaves.length ? myLeaves.map(l => `<div style="padding:10px;border:1px solid var(--border);border-radius:8px;"><div class="row" style="justify-content:space-between;"><strong>${l.range}</strong><span class="badge ${l.status==='APPROVED'?'badge-green':'badge-amber'}">${l.status}</span></div><div style="color:#475569;margin-top:4px;">${l.reason}</div></div>`).join("") : "<p style='color:var(--muted)'>No leave applications for this ward.</p>"}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.familyTab === "fees" ? `
+            <div class="card">
+              <div class="card-head"><span class="card-title">Fee Demands &amp; Instalments</span><span class="badge badge-amber">TEST_MODE HMAC Verified</span></div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>Demand</th><th>Title</th><th>Due</th><th>Total</th><th>Paid</th><th>Status</th><th style="text-align:right">Action</th></tr></thead><tbody>
+                  ${myLedgers.map(l => `<tr>
+                    <td class="mono">${l.code}</td><td><strong>${l.title}</strong></td><td>${l.due}</td><td>${inr(l.total)}</td><td>${inr(l.paid)}</td>
+                    <td><span class="badge ${l.status==='PAID'?'badge-green':'badge-amber'}">${l.status}</span></td>
+                    <td style="text-align:right">${l.status==='PAID'?'<span style="color:#047857;font-weight:700;">Settled</span>':`<button class="btn btn-teal btn-sm" onclick="payLedger('${l.id}')">${t("payTest")} (${inr(l.total-l.paid)})</button>`}</td>
+                  </tr>`).join("")}
+                </tbody></table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Official Immutable Receipts</span></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                ${myReceipts.length ? myReceipts.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:8px;"><div><strong class="mono">${r.no}</strong><div style="font-size:11px;color:var(--muted);">${r.title} • ${r.date} • ${r.method}</div></div><div class="row"><strong style="color:#047857;">${inr(r.amount)}</strong><span class="badge badge-green">Verified</span></div></div>`).join("") : "<p style='color:var(--muted)'>No receipts yet. Pay a pending demand above to generate one live.</p>"}
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.familyTab === "academics" ? `
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><span class="card-title">Published Subject Marks</span><span class="badge badge-green">Avg ${avgScore}% • ${gradeFor(avgScore)}</span></div>
+                <div class="card-body table-wrap">
+                  <table><thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
+                    ${Object.entries(st.marks).map(([sub, val]) => `<tr><td><strong>${sub}</strong></td><td>${val} / 100</td><td><span class="badge badge-blue">${gradeFor(val)}</span></td></tr>`).join("")}
+                  </tbody></table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><span class="card-title">Homework &amp; Diary</span></div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                  ${myHw.map(h => `<div style="padding:10px;border:1px solid var(--border);border-radius:8px;"><div class="row" style="justify-content:space-between;"><strong>${h.title}</strong><span class="badge badge-teal">Due ${h.due}</span></div><div style="color:#475569;margin-top:3px;">${h.subject} — ${h.desc}</div></div>`).join("")}
+                </div>
+              </div>
+            </div>
+            ${st.isJr ? `
+              <div class="card">
+                <div class="card-head"><span class="card-title">Junior College Hub — FYJC Science Physics Lab (Batch B1)</span><span class="badge badge-green">HSC ELIGIBLE</span></div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                  ${state.journals.map(j => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:8px;">
+                      <div><strong>Exp #${j.no}: ${j.title}</strong><div style="font-size:11px;color:var(--muted);">${j.remark}</div></div>
+                      <div class="row">
+                        <span style="font-weight:700;">${j.marks}</span>
+                        <span class="badge ${j.status==='CERTIFIED'?'badge-green':j.status==='SUBMITTED'?'badge-blue':'badge-amber'}">${j.status}</span>
+                        ${j.status==='PENDING'?`<button class="btn btn-outline btn-sm" onclick="submitJournal('${j.id}')">Submit Journal</button>`:''}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          ` : ""}
+
+          <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid #ccfbf1;">
+            <span>Try paying a fee or switching to <strong>Side 2 (Staff)</strong> to mark attendance — it syncs live!</span>
+            <div class="row">
+              <button class="btn btn-outline btn-sm" onclick="go('staff')">Go to Side 2 (Staff) →</button>
+              <button class="btn btn-outline btn-sm" onclick="go('dev')">Go to Side 3 (Dev) →</button>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderStaff() {
+      const billed = state.ledgers.reduce((s, l) => s + l.total, 0);
+      const collected = state.ledgers.reduce((s, l) => s + l.paid, 0);
+      const collRate = billed ? Math.round((collected / billed) * 1000) / 10 : 0;
+      const filtered = state.students.filter(s => s.name.toLowerCase().includes(state.studentSearch.toLowerCase()) || s.adm.toLowerCase().includes(state.studentSearch.toLowerCase()));
+
+      const classMap = {};
+      state.students.forEach(s => { classMap[s.cls] = (classMap[s.cls] || 0) + 1; });
+      const classChart = Object.entries(classMap).map(([label, val]) => ({ label: label.replace("Standard ", "Std ").replace("Std XI — ", ""), val }));
+      const teacherChart = [
+        { label: "Anjali K.", val: 3 },
+        { label: "Prof. Jadhav", val: 2 },
+        { label: "Prof. Naik", val: 2 },
+      ];
+
+      return `
+        <header class="topbar navy">
+          <div class="topbar-inner">
+            <div class="brand" onclick="go('hub')">
+              <div class="brand-icon" style="background:rgba(255,255,255,0.16);">A</div>
+              <div>
+                <div class="brand-title">Faculty &amp; College Operations Desk <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;margin-left:6px;">SIDE 2</span></div>
+                <div class="brand-sub">Principal, Admin, Accounts &amp; Teaching Faculty</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lang-toggle dark">
+                <button class="${state.lang==='en'?'active':''}" onclick="setLang('en')">EN</button>
+                <button class="${state.lang==='mr'?'active':''}" onclick="setLang('mr')">मराठी</button>
+              </div>
+              <button class="btn btn-ghost-dark btn-sm" onclick="go('hub')">${t("switchSide")}</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container" style="padding:22px 20px 44px;display:flex;flex-direction:column;gap:18px;">
+          <div class="grid-4">
+            <div class="card card-body"><div class="stat-label">Enrolled Students</div><div class="stat-val">${state.students.length}</div><div class="stat-sub">3 faculty • 2 admin staff</div></div>
+            <div class="card card-body"><div class="stat-label">Attendance Rate</div><div class="stat-val">93.8%</div><div class="stat-sub">All marked sessions</div></div>
+            <div class="card card-body"><div class="stat-label">Fee Collected</div><div class="stat-val">${inr(collected)}</div><div class="stat-sub">${collRate}% of ${inr(billed)}</div></div>
+            <div class="card card-body"><div class="stat-label">Receipts Issued</div><div class="stat-val">${state.receipts.length}</div><div class="stat-sub">Immutable ledger</div></div>
+          </div>
+
+          <div class="tabs">
+            ${[["overview","Overview"],["attendance","Attendance Register"],["marks","Marks Entry"],["students","Student SIS"],["accounts","Accounts & Fees"],["analytics","Analytics"]].map(([id,lbl]) =>
+              `<button class="tab-btn navy ${state.staffTab===id?'active':''}" onclick="state.staffTab='${id}';render()">${lbl}</button>`
+            ).join("")}
+          </div>
+
+          ${state.staffTab === "overview" ? `
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head"><span class="card-title">Class-wise Student Strength</span><span class="badge badge-blue">Live</span></div>
+                <div class="card-body">${renderBarChart(classChart, "#1e3a5f", "students")}</div>
+              </div>
+              <div class="card">
+                <div class="card-head"><span class="card-title">Teacher Subject Workload</span><span class="badge badge-teal">Active</span></div>
+                <div class="card-body">${renderBarChart(teacherChart, "#0f766e", "subjects")}</div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.staffTab === "attendance" ? `
+            <div class="card">
+              <div class="card-head"><span class="card-title">Standard VIII — Div A Attendance Register (2026-12-30)</span><button class="btn btn-teal btn-sm" onclick="saveAttendance()">Save Register &amp; Alert Parents</button></div>
+              <div class="card-body">
+                ${["s1","s3","s4"].map(sid => {
+                  const st = state.students.find(x => x.id === sid);
+                  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #f1f5f9;">
+                    <div><strong>${st.roll}. ${st.name}</strong><div class="mono" style="font-size:11px;color:var(--muted);">${st.adm}</div></div>
+                    <div class="pill-row">
+                      ${["PRESENT","ABSENT","LATE","EXCUSED"].map(v => `<button class="att-btn ${state.draftRegister[sid]===v?'sel-'+v:''}" onclick="state.draftRegister['${sid}']='${v}';render()">${v}</button>`).join("")}
+                    </div>
+                  </div>`;
+                }).join("")}
+                <p style="font-size:11px;color:var(--muted);margin-top:12px;">Change <strong>Rohan Deshpande</strong> to ABSENT/LATE, click Save, then switch to <strong>Side 1 (Family)</strong> to see it reflected live!</p>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.staffTab === "marks" ? `
+            <div class="card">
+              <div class="card-head"><span class="card-title">Live Exam Marks Sheet — First Unit Test</span><span class="badge badge-green">Auto Grade Calculation</span></div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>Student</th><th>Subject 1</th><th>Subject 2</th><th>Average</th><th>Grade</th></tr></thead><tbody>
+                  ${state.students.filter(s => s.id==='s1'||s.id==='s2'||s.id==='s3').map(s => {
+                    const keys = Object.keys(s.marks);
+                    const avg = Math.round((s.marks[keys[0]] + s.marks[keys[1]]) / 2);
+                    return `<tr>
+                      <td><strong>${s.name}</strong><div style="font-size:11px;color:var(--muted);">${s.cls}</div></td>
+                      <td>${keys[0]}: <input type="number" min="0" max="100" class="input" style="width:72px;display:inline-block;" value="${s.marks[keys[0]]}" onchange="state.students.find(x=>x.id==='${s.id}').marks['${keys[0]}']=Math.min(100,Math.max(0,Number(this.value)||0));addAudit('teacher@schoolos.demo','MARKS_UPDATED','Mark');render()" /></td>
+                      <td>${keys[1]}: <input type="number" min="0" max="100" class="input" style="width:72px;display:inline-block;" value="${s.marks[keys[1]]}" onchange="state.students.find(x=>x.id==='${s.id}').marks['${keys[1]}']=Math.min(100,Math.max(0,Number(this.value)||0));addAudit('teacher@schoolos.demo','MARKS_UPDATED','Mark');render()" /></td>
+                      <td><strong>${avg}%</strong></td>
+                      <td><span class="badge badge-blue">${gradeFor(avg)}</span></td>
+                    </tr>`;
+                  }).join("")}
+                </tbody></table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.staffTab === "students" ? `
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Student Information System (${filtered.length})</span>
+                <div class="row">
+                  <input class="input" style="width:200px;" placeholder="Search student or admission..." value="${state.studentSearch}" oninput="state.studentSearch=this.value;render()" />
+                  <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Register Student</button>
+                </div>
+              </div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>Admission No</th><th>Name</th><th>Class</th><th>Guardians</th><th>DPDP Consent</th></tr></thead><tbody>
+                  ${filtered.map(s => `<tr><td class="mono">${s.adm}</td><td><strong>${s.name}</strong></td><td>${s.cls} — ${s.div}</td><td>${s.guardians.join(", ")}</td><td><span class="badge ${s.consent==='GRANTED'?'badge-green':'badge-amber'}">${s.consent}</span></td></tr>`).join("")}
+                </tbody></table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.staffTab === "accounts" ? `
+            <div class="card">
+              <div class="card-head"><span class="card-title">Accounts &amp; Fee Reconciliation Ledger</span><span class="badge badge-green">Collection ${collRate}%</span></div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>Demand</th><th>Student</th><th>Title</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody>
+                  ${state.ledgers.map(l => {
+                    const st = state.students.find(s => s.id === l.sid);
+                    return `<tr><td class="mono">${l.code}</td><td><strong>${st?.name||''}</strong></td><td>${l.title}</td><td>${inr(l.total)}</td><td style="color:#047857;">${inr(l.paid)}</td><td><span class="badge ${l.status==='PAID'?'badge-green':'badge-amber'}">${l.status}</span></td></tr>`;
+                  }).join("")}
+                </tbody></table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.staffTab === "analytics" ? `
+            <div class="grid-2">
+              <div class="card"><div class="card-head"><span class="card-title">Admissions Pipeline</span></div><div class="card-body row"><div class="card card-body" style="flex:1;text-align:center;"><div class="stat-val">1</div><div class="stat-label">UNDER_REVIEW</div></div><div class="card card-body" style="flex:1;text-align:center;"><div class="stat-val">1</div><div class="stat-label">APPROVED</div></div></div></div>
+              <div class="card"><div class="card-head"><span class="card-title">Financial Summary</span></div><div class="card-body" style="font-size:12px;display:flex;flex-direction:column;gap:8px;"><div class="row" style="justify-content:space-between;"><span>Total Billed</span><strong>${inr(billed)}</strong></div><div class="row" style="justify-content:space-between;"><span>Collected</span><strong style="color:#047857;">${inr(collected)}</strong></div><div class="row" style="justify-content:space-between;"><span>Outstanding Dues</span><strong style="color:#b45309;">${inr(billed-collected)}</strong></div></div></div>
+            </div>
+          ` : ""}
+
+          <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid var(--border);">
+            <span>SchoolOS Institutional Operations Desk</span>
+            <div class="row">
+              <button class="btn btn-outline btn-sm" onclick="go('family')">← Side 1 (Family)</button>
+              <button class="btn btn-outline btn-sm" onclick="go('dev')">Side 3 (Dev Console) →</button>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderDev() {
+      const counts = {
+        institutions: state.tenants.length,
+        users: 14,
+        activeSessions: state.sessions.length,
+        students: state.students.length,
+        parents: 4,
+        teachers: 3,
+        ledgers: state.ledgers.length,
+        receipts: state.receipts.length,
+        auditLogs: state.auditLogs.length,
+        paymentEvents: state.events.length,
+      };
+      return `
+        <header class="topbar dark">
+          <div class="topbar-inner">
+            <div class="brand" onclick="go('hub')">
+              <div class="brand-icon dark">&gt;_</div>
+              <div>
+                <div class="brand-title" style="color:#fff;">Developer &amp; Super Admin Console <span class="badge badge-dark-green" style="margin-left:6px;">SIDE 3</span></div>
+                <div class="brand-sub mono">HEALTHY • PG 3ms • Node v22.23.5</div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost-dark btn-sm" onclick="go('hub')">${t("switchSide")}</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container" style="padding:22px 20px 44px;display:flex;flex-direction:column;gap:18px;">
+          <div class="tabs">
+            ${[["telemetry","System Telemetry"],["tenants","SaaS Tenants"],["rbac","RBAC Matrix"],["sessions","Active Sessions"],["audit","Audit Stream"],["events","Gateway Logs"],["api","REST / OpenAPI"]].map(([id,lbl]) =>
+              `<button class="tab-btn dark ${state.devTab===id?'active':''}" onclick="state.devTab='${id}';render()">${lbl}</button>`
+            ).join("")}
+          </div>
+
+          ${state.devTab === "telemetry" ? `
+            <div class="grid-4">
+              <div class="card-dark card-body"><div class="stat-label">API Status</div><div class="stat-val mono" style="color:#34d399;">HEALTHY</div><div class="stat-sub mono">NestJS 11 Modular Monolith</div></div>
+              <div class="card-dark card-body"><div class="stat-label">PostgreSQL Ping</div><div class="stat-val mono" style="color:#fff;">3 ms</div><div class="stat-sub mono">PostgreSQL 16 + Prisma</div></div>
+              <div class="card-dark card-body"><div class="stat-label">Memory (RSS)</div><div class="stat-val mono" style="color:#fff;">99.4 MB</div><div class="stat-sub mono">Heap: 30.6 MB</div></div>
+              <div class="card-dark card-body"><div class="stat-label">Active Sessions</div><div class="stat-val mono" style="color:#fff;">${state.sessions.length}</div><div class="stat-sub mono">Revocable JWT+Refresh</div></div>
+            </div>
+            <div class="card-dark">
+              <div class="card-head"><span class="card-title" style="color:#fff;">Live State Row Counts (syncs with Sides 1 &amp; 2)</span><span class="mono" style="font-size:11px;color:#94a3b8;">PAYMENT_MODE=TEST_MODE</span></div>
+              <div class="card-body grid-5">
+                ${Object.entries(counts).map(([k,v]) => `<div style="background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px 12px;"><div class="mono" style="font-size:11px;color:#94a3b8;">${k}</div><div class="mono" style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:3px;">${v}</div></div>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.devTab === "tenants" ? `
+            <div class="row" style="justify-content:space-between;"><h2 style="font-size:14px;font-weight:700;color:#fff;">Multi-Tenant SaaS Institutions (${state.tenants.length})</h2><button class="btn btn-teal btn-sm" onclick="openTenantModal()">+ Onboard Tenant</button></div>
+            <div class="grid-2">
+              ${state.tenants.map(tn => `<div class="card-dark card-body"><div class="row" style="justify-content:space-between;"><div><strong style="color:#fff;font-size:14px;">${tn.name}</strong><div class="mono" style="font-size:11px;color:#94a3b8;">${tn.code} • ${tn.city}</div></div><span class="badge badge-dark-green">${tn.status}</span></div><div class="row mono" style="margin-top:12px;font-size:11px;color:#cbd5e1;"><span style="background:#1e293b;padding:4px 8px;border-radius:6px;">${tn.students} students</span><span style="background:#1e293b;padding:4px 8px;border-radius:6px;">${tn.teachers} teachers</span><span style="background:#1e293b;padding:4px 8px;border-radius:6px;">${tn.users} users</span></div></div>`).join("")}
+            </div>
+          ` : ""}
+
+          ${state.devTab === "rbac" ? `
+            <div class="grid-2">
+              ${state.roles.map(r => `<div class="card-dark card-body"><div class="row" style="justify-content:space-between;margin-bottom:10px;"><strong class="mono" style="color:#6ee7b7;">${r.code}</strong><span class="mono" style="font-size:11px;color:#94a3b8;">${r.users} users</span></div><div class="pill-row">${r.perms.map(p => `<span class="perm-chip">${p}</span>`).join("")}</div></div>`).join("")}
+            </div>
+          ` : ""}
+
+          ${state.devTab === "sessions" ? `
+            <div class="card-dark">
+              <div class="card-head"><span class="card-title" style="color:#fff;">Active Revocable Sessions (${state.sessions.length})</span></div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>User</th><th>Session</th><th>IP</th><th>Started</th><th style="text-align:right">Action</th></tr></thead><tbody>
+                  ${state.sessions.map(s => `<tr><td><strong style="color:#fff;">${s.name}</strong><div class="mono" style="font-size:11px;color:#94a3b8;">${s.email}</div></td><td class="mono" style="color:#94a3b8;">${s.id}</td><td class="mono" style="color:#94a3b8;">${s.ip}</td><td style="color:#94a3b8;">${s.at}</td><td style="text-align:right"><button class="btn btn-danger-soft btn-sm" onclick="revokeSession('${s.id}')">Revoke</button></td></tr>`).join("")}
+                </tbody></table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.devTab === "audit" ? `
+            <div class="card-dark">
+              <div class="card-head"><span class="card-title" style="color:#fff;">Immutable Audit Stream (${state.auditLogs.length})</span></div>
+              <div class="card-body table-wrap">
+                <table><thead><tr><th>Time</th><th>Tenant</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead><tbody>
+                  ${state.auditLogs.map(l => `<tr><td class="mono" style="color:#94a3b8;">${l.time}</td><td class="mono" style="color:#cbd5e1;">${l.tenant}</td><td style="color:#cbd5e1;">${l.actor}</td><td><span class="badge badge-dark-sky mono">${l.action}</span></td><td class="mono" style="color:#94a3b8;">${l.entity}</td></tr>`).join("")}
+                </tbody></table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.devTab === "events" ? `
+            <div class="card-dark">
+              <div class="card-head"><span class="card-title" style="color:#fff;">Payment Gateway Events (TEST_MODE HMAC-SHA256)</span></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                ${state.events.map(e => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #1e293b;border-radius:8px;background:#0b1120;"><div><strong class="mono" style="color:#f1f5f9;">${e.type}</strong><div style="font-size:11px;color:#94a3b8;">${e.student} • ${e.time}</div></div><span class="badge ${e.ok?'badge-dark-green':'badge-dark-amber'}">${e.ok?'HMAC OK':'INIT'}</span></div>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.devTab === "api" ? `
+            <div class="card-dark">
+              <div class="card-head"><span class="card-title" style="color:#fff;">REST API Endpoints (Swagger at /api/docs when self-hosted)</span><a class="btn btn-teal btn-sm" href="https://github.com/Kshitijjangam/schoolos-erp/blob/main/docs/API_REFERENCE.md" target="_blank" rel="noreferrer">View API Docs ↗</a></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+                ${state.endpoints.map(([m,p,a,d]) => `<div class="mono" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid #1e293b;border-radius:8px;background:#0b1120;font-size:11px;"><div class="row"><span class="badge ${m==='GET'?'badge-dark-sky':'badge-dark-green'}">${m}</span><span style="color:#f8fafc;">${p}</span></div><div class="row"><span style="color:#94a3b8;font-family:Inter,sans-serif;">${d}</span><span class="badge badge-dark-amber">${a}</span></div></div>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="disclosure dark">
+            <span>Static preview on GitHub Pages with shared synthetic state across all 3 sides. Run the real NestJS + PostgreSQL stack locally from <a href="https://github.com/Kshitijjangam/schoolos-erp" target="_blank" rel="noreferrer" style="color:#6ee7b7;text-decoration:underline;">Kshitijjangam/schoolos-erp</a>.</span>
+            <div class="row">
+              <button class="btn btn-ghost-dark btn-sm" onclick="go('family')">← Side 1 (Family)</button>
+              <button class="btn btn-ghost-dark btn-sm" onclick="go('staff')">← Side 2 (Staff)</button>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      if (state.route === "hub") root.innerHTML = renderHub();
+      else if (state.route === "family") root.innerHTML = renderFamily();
+      else if (state.route === "staff") root.innerHTML = renderStaff();
+      else root.innerHTML = renderDev();
+    }
+
+    function renderToast() {
+      document.getElementById("toast-root").innerHTML = state.toast ? `<div class="toast">${state.toast}</div>` : "";
+    }
+
+    function renderModal() {
+      const mr = document.getElementById("modal-root");
+      if (!state.modal) { mr.innerHTML = ""; return; }
+      if (state.modal === "leave") {
+        mr.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Apply for Student Leave</h3>
+          <form onsubmit="event.preventDefault();state.leaves.unshift({sid:state.selectedStudentId,range:this.from.value+' → '+this.to.value,reason:this.reason.value,status:'PENDING'});addAudit('parent@schoolos.demo','LEAVE_APPLIED','LeaveRequest');closeModal();notify('Leave request submitted!');render();">
+            <div class="grid-2"><div class="field"><label>From</label><input name="from" type="date" required class="input" value="2027-01-06" /></div><div class="field"><label>To</label><input name="to" type="date" required class="input" value="2027-01-07" /></div></div>
+            <div class="field"><label>Reason</label><textarea name="reason" required class="textarea" rows="3" placeholder="Reason for leave..."></textarea></div>
+            <div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-teal">Submit</button></div>
+          </form>
+        </div></div>`;
+      } else if (state.modal === "student") {
+        mr.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Register New Student</h3>
+          <form onsubmit="event.preventDefault();state.students.push({id:'s'+Date.now(),adm:'PAES-2026-0'+(101+state.students.length),name:this.name.value,cls:this.cls.value,div:'A',roll:'0'+(state.students.length+1),blood:'O+',gr:'GR-'+(5200+state.students.length),teacher:'Anjali Kulkarni',route:'Self',stop:'—',vehicle:'—',guardians:[this.gname.value],consent:'PENDING',isJr:this.cls.value.includes('FYJC'),marks:{Math:80,Science:80}});addAudit('admin@schoolos.demo','STUDENT_CREATED','Student');closeModal();notify('Student registered & logged to audit stream!');render();">
+            <div class="field"><label>Full Name</label><input name="name" required class="input" placeholder="e.g. Aarav Shinde" /></div>
+            <div class="field"><label>Class</label><select name="cls" class="select"><option>Standard VIII</option><option>Standard V</option><option>Std XI — FYJC Science</option></select></div>
+            <div class="field"><label>Primary Guardian</label><input name="gname" required class="input" placeholder="e.g. Nitin Shinde (Father)" /></div>
+            <div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Register</button></div>
+          </form>
+        </div></div>`;
+      } else if (state.modal === "tenant") {
+        mr.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Onboard SaaS Institution Tenant</h3>
+          <form onsubmit="event.preventDefault();state.tenants.push({code:this.code.value.toUpperCase(),name:this.name.value,city:this.city.value,students:0,teachers:0,users:1,status:'ACTIVE'});addAudit('superadmin@schoolos.demo','TENANT_CREATED','Institution');closeModal();notify('Tenant provisioned! Check row counts.');render();">
+            <div class="field"><label>Tenant Code</label><input name="code" required class="input" placeholder="e.g. NPS-PUNE" /></div>
+            <div class="field"><label>Institution Name</label><input name="name" required class="input" placeholder="School name" /></div>
+            <div class="field"><label>City</label><input name="city" required class="input" value="Pune, Maharashtra" /></div>
+            <div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-teal">Provision Tenant</button></div>
+          </form>
+        </div></div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
