@@ -1,5 +1,7 @@
 # SchoolOS — 3-Portal School & Junior College Management ERP
 
+**Live Interactive 3-Portal Demo (GitHub Pages):** https://kshitijjangam.github.io/schoolos-erp/
+
 Unified, multi-tenant, bilingual (English & Marathi) institutional ERP designed for **Parents' Association English School & Junior College, Satara, Maharashtra, India**.
 
 ## Three Distinct Workspaces (One Shared Backend)
