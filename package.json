@@ -1,0 +1,32 @@
+{
+  "name": "schoolos-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SchoolOS — Unified School & Junior College Management ERP",
+  "scripts": {
+    "dev:api": "pnpm --filter @schoolos/api dev",
+    "dev:web": "pnpm --filter @schoolos/web dev",
+    "build": "pnpm --filter @schoolos/types build && pnpm --filter @schoolos/api build && pnpm --filter @schoolos/web build",
+    "db:generate": "pnpm --filter @schoolos/api db:generate",
+    "db:migrate": "pnpm --filter @schoolos/api db:migrate",
+    "db:push": "pnpm --filter @schoolos/api db:push",
+    "db:seed": "pnpm --filter @schoolos/api db:seed",
+    "test:api": "pnpm --filter @schoolos/api test",
+    "test:e2e": "node tests/e2e/verify-workflows.mjs",
+    "typecheck": "pnpm --filter @schoolos/api exec tsc --noEmit && pnpm --filter @schoolos/web exec tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "@scarf/scarf",
+      "esbuild",
+      "prisma",
+      "sharp"
+    ]
+  }
+}

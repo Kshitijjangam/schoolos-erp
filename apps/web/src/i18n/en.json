@@ -1,0 +1,88 @@
+{
+  "appName": "SchoolOS",
+  "institutionTag": "School & Junior College ERP",
+  "nav": {
+    "dashboard": "Dashboard",
+    "parent": "Parent Portal",
+    "student": "Student & Jr. College",
+    "teacher": "Teacher Workspace",
+    "admin": "Administration ERP",
+    "accounts": "Accounts & Fees",
+    "management": "Management Analytics",
+    "superAdmin": "SaaS Tenants",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "aiStudio": "AI Draft Studio",
+    "logout": "Sign Out"
+  },
+  "common": {
+    "search": "Search...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "submit": "Submit",
+    "loading": "Loading data...",
+    "noData": "No records found.",
+    "status": "Status",
+    "actions": "Actions",
+    "download": "Download",
+    "exportCsv": "Export CSV",
+    "academicYear": "Academic Year",
+    "viewAll": "View All"
+  },
+  "auth": {
+    "title": "Sign in to SchoolOS",
+    "subtitle": "Unified ERP for Parents' Association English School & Junior College, Satara",
+    "email": "Email Address",
+    "password": "Password",
+    "mfaCode": "Authenticator Code (MFA)",
+    "signIn": "Sign In",
+    "demoAccounts": "Synthetic Development Accounts",
+    "demoNote": "All @schoolos.demo accounts use password SchoolOS@2026"
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "recentAnnouncements": "Announcements & Circulars",
+    "upcomingEvents": "Upcoming School Events",
+    "quickActions": "Quick Actions"
+  },
+  "parent": {
+    "title": "Parent Portal",
+    "selectChild": "Selected Ward",
+    "overview": "Overview",
+    "attendance": "Attendance",
+    "academics": "Results & Remarks",
+    "homework": "Homework",
+    "fees": "Fees & Receipts",
+    "more": "Timetable & Info",
+    "payNow": "Pay Now (Test Mode)",
+    "applyLeave": "Apply for Leave",
+    "consentTitle": "DPDP Children's Data Privacy Consent"
+  },
+  "teacher": {
+    "title": "Teacher Workspace",
+    "attendance": "Mark Attendance",
+    "homework": "Publish Homework",
+    "marks": "Enter Exam Marks",
+    "saveAttendance": "Save Attendance Register",
+    "correctionNote": "Correction reason (required if modifying saved register)"
+  },
+  "accounts": {
+    "title": "Accounts & Fee Management",
+    "billed": "Total Billed",
+    "collected": "Total Collected",
+    "outstanding": "Outstanding Dues",
+    "collectionRate": "Collection Rate",
+    "generateDemand": "Generate Fee Demand",
+    "receipts": "Immutable Receipts"
+  },
+  "management": {
+    "title": "Principal & Management Analytics",
+    "totalStudents": "Total Students",
+    "totalTeachers": "Faculty Strength",
+    "attendanceRate": "Attendance Rate",
+    "passRate": "Published Pass Rate",
+    "classStrength": "Class-wise Student Strength",
+    "teacherWorkload": "Teacher Workload Distribution"
+  }
+}

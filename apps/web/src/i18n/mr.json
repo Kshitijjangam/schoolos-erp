@@ -1,0 +1,88 @@
+{
+  "appName": "SchoolOS",
+  "institutionTag": "शाळा आणि ज्युनिअर कॉलेज ईआरपी",
+  "nav": {
+    "dashboard": "डॅशबोर्ड",
+    "parent": "पालक पोर्टल",
+    "student": "विद्यार्थी व ज्युनिअर कॉलेज",
+    "teacher": "शिक्षक कक्ष",
+    "admin": "प्रशासन ईआरपी",
+    "accounts": "लेखा व शुल्क विभाग",
+    "management": "व्यवस्थापन विश्लेषण",
+    "superAdmin": "संस्था व्यवस्थापन (SaaS)",
+    "messages": "संदेश",
+    "notifications": "सूचना",
+    "aiStudio": "एआय मसुदा सहाय्यक",
+    "logout": "बाहेर पडा"
+  },
+  "common": {
+    "search": "शोधा...",
+    "save": "जतन करा",
+    "cancel": "रद्द करा",
+    "create": "नवीन तयार करा",
+    "submit": "सादर करा",
+    "loading": "माहिती लोड होत आहे...",
+    "noData": "कोणतीही नोंद आढळली नाही.",
+    "status": "स्थिती",
+    "actions": "कृती",
+    "download": "डाउनलोड",
+    "exportCsv": "CSV निर्यात करा",
+    "academicYear": "शैक्षणिक वर्ष",
+    "viewAll": "सर्व पहा"
+  },
+  "auth": {
+    "title": "SchoolOS मध्ये साइन इन करा",
+    "subtitle": "पॅरेंट्स असोसिएशन इंग्लिश स्कूल आणि ज्युनिअर कॉलेज, सातारा",
+    "email": "ईमेल पत्ता",
+    "password": "पासवर्ड",
+    "mfaCode": "द्वि-स्तरीय पडताळणी कोड (MFA)",
+    "signIn": "साइन इन करा",
+    "demoAccounts": "विकास व चाचणी खाती",
+    "demoNote": "सर्व @schoolos.demo खात्यांचा पासवर्ड: SchoolOS@2026"
+  },
+  "dashboard": {
+    "welcome": "पुन्हा स्वागत आहे",
+    "recentAnnouncements": "परिपत्रके व सूचना",
+    "upcomingEvents": "आगामी शालेय कार्यक्रम",
+    "quickActions": "त्वरित कृती"
+  },
+  "parent": {
+    "title": "पालक पोर्टल",
+    "selectChild": "निवडलेला विद्यार्थी",
+    "overview": "सारांश",
+    "attendance": "उपस्थिती",
+    "academics": "निकाल व शेरे",
+    "homework": "गृहपाठ",
+    "fees": "शुल्क व पावत्या",
+    "more": "वेळापत्रक व माहिती",
+    "payNow": "शुल्क भरा (चाचणी पद्धत)",
+    "applyLeave": "रजेचा अर्ज करा",
+    "consentTitle": "DPDP बाल डेटा गोपनीयता संमती"
+  },
+  "teacher": {
+    "title": "शिक्षक कार्यकक्ष",
+    "attendance": "उपस्थिती नोंदवा",
+    "homework": "गृहपाठ द्या",
+    "marks": "परीक्षा गुण नोंदवा",
+    "saveAttendance": "उपस्थिती नोंदवही जतन करा",
+    "correctionNote": "दुरुस्तीचे कारण (पूर्वीची उपस्थिती बदलल्यास आवश्यक)"
+  },
+  "accounts": {
+    "title": "लेखा व शुल्क व्यवस्थापन",
+    "billed": "एकूण आकारलेले शुल्क",
+    "collected": "एकूण जमा शुल्क",
+    "outstanding": "बाकी शुल्क",
+    "collectionRate": "वसुली दर",
+    "generateDemand": "शुल्क मागणी तयार करा",
+    "receipts": "अपरिवर्तनीय पावत्या"
+  },
+  "management": {
+    "title": "प्राचार्य व व्यवस्थापन विश्लेषण",
+    "totalStudents": "एकूण विद्यार्थी",
+    "totalTeachers": "शिक्षक संख्या",
+    "attendanceRate": "उपस्थिती प्रमाण",
+    "passRate": "उत्तीर्ण प्रमाण",
+    "classStrength": "इयत्तानिहाय विद्यार्थी संख्या",
+    "teacherWorkload": "शिक्षक कार्यभार विभागणी"
+  }
+}
