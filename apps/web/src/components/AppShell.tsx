@@ -230,6 +230,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="hidden rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 sm:inline-flex"
+            >
+              All 3 Portals
+            </Link>
             {/* Bilingual Toggle */}
             <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
               <Globe className="ml-1.5 mr-1 h-3.5 w-3.5 text-slate-400" />

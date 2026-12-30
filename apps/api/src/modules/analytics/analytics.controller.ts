@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthUser, PERMISSIONS } from '@schoolos/types';
 import { AuditService } from '../../common/audit.service';
@@ -128,6 +128,184 @@ export class AnalyticsController {
       orderBy: { createdAt: 'desc' },
       take: Math.min(200, Number(limit) || 50),
     });
+  }
+
+  @Get('dev-console')
+  @RequirePermissions(PERMISSIONS.SUPER_ADMIN_ALL)
+  async devConsole() {
+    const start = Date.now();
+    await this.prisma.$queryRaw`SELECT 1`;
+    const dbLatencyMs = Date.now() - start;
+
+    const [
+      institutions,
+      users,
+      activeSessions,
+      students,
+      parents,
+      teachers,
+      staff,
+      enrollments,
+      attendanceSessions,
+      attendanceRecords,
+      examinations,
+      marks,
+      reportCards,
+      ledgers,
+      payments,
+      paymentTxns,
+      receipts,
+      notifications,
+      messages,
+      consentRecords,
+      auditLogsCount,
+      roles,
+      recentAuditLogs,
+      recentPayments,
+      recentNotifications,
+      activeSessionList,
+      tenants,
+    ] = await Promise.all([
+      this.prisma.institution.count(),
+      this.prisma.user.count(),
+      this.prisma.session.count({ where: { revokedAt: null, expiresAt: { gt: new Date() } } }),
+      this.prisma.student.count(),
+      this.prisma.parent.count(),
+      this.prisma.teacher.count(),
+      this.prisma.staff.count(),
+      this.prisma.classEnrollment.count(),
+      this.prisma.attendanceSession.count(),
+      this.prisma.attendanceRecord.count(),
+      this.prisma.examination.count(),
+      this.prisma.mark.count(),
+      this.prisma.reportCard.count(),
+      this.prisma.studentFeeLedger.count(),
+      this.prisma.payment.count(),
+      this.prisma.paymentTransaction.count(),
+      this.prisma.receipt.count(),
+      this.prisma.notification.count(),
+      this.prisma.message.count(),
+      this.prisma.consentRecord.count(),
+      this.prisma.auditLog.count(),
+      this.prisma.role.findMany({
+        include: {
+          permissions: { include: { permission: true } },
+          _count: { select: { users: true } },
+        },
+        orderBy: { code: 'asc' },
+      }),
+      this.prisma.auditLog.findMany({
+        include: { actor: { select: { fullName: true, email: true } }, institution: { select: { code: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 40,
+      }),
+      this.prisma.paymentTransaction.findMany({
+        include: { payment: { include: { student: { select: { fullName: true } } } } },
+        orderBy: { createdAt: 'desc' },
+        take: 25,
+      }),
+      this.prisma.notification.findMany({
+        include: { user: { select: { email: true, fullName: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 25,
+      }),
+      this.prisma.session.findMany({
+        where: { revokedAt: null, expiresAt: { gt: new Date() } },
+        include: { user: { select: { email: true, fullName: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 20,
+      }),
+      this.prisma.institution.findMany({
+        include: { _count: { select: { students: true, teachers: true, users: true, classes: true, auditLogs: true } } },
+        orderBy: { createdAt: 'desc' },
+      }),
+    ]);
+
+    const mem = process.memoryUsage();
+    return {
+      runtime: {
+        status: 'HEALTHY',
+        nodeVersion: process.version,
+        platform: process.platform,
+        uptimeSeconds: Math.round(process.uptime()),
+        dbLatencyMs,
+        memoryRssMb: Math.round((mem.rss / 1024 / 1024) * 10) / 10,
+        heapUsedMb: Math.round((mem.heapUsed / 1024 / 1024) * 10) / 10,
+        paymentMode: process.env.PAYMENT_MODE || 'TEST_MODE',
+        notificationsMode: process.env.NOTIFICATIONS_MODE || 'LOGGED_SIMULATION',
+        storageDriver: process.env.STORAGE_DRIVER || 'local',
+        env: process.env.NODE_ENV || 'development',
+        swaggerPath: '/api/docs',
+      },
+      tableCounts: {
+        institutions,
+        users,
+        activeSessions,
+        students,
+        parents,
+        teachers,
+        staff,
+        enrollments,
+        attendanceSessions,
+        attendanceRecords,
+        examinations,
+        marks,
+        reportCards,
+        ledgers,
+        payments,
+        paymentTxns,
+        receipts,
+        notifications,
+        messages,
+        consentRecords,
+        auditLogsCount,
+      },
+      tenants,
+      roles: roles.map((r) => ({
+        code: r.code,
+        name: r.name,
+        userCount: r._count.users,
+        permissions: r.permissions.map((p) => p.permission.code).sort(),
+      })),
+      recentAuditLogs,
+      recentPayments,
+      recentNotifications,
+      activeSessions: activeSessionList.map((s) => ({
+        id: s.id,
+        userEmail: s.user.email,
+        userName: s.user.fullName,
+        ipAddress: s.ipAddress,
+        userAgent: s.userAgent,
+        createdAt: s.createdAt,
+        expiresAt: s.expiresAt,
+      })),
+      endpoints: [
+        { method: 'GET', path: '/api/v1/health', auth: 'Public', desc: 'Service & PostgreSQL liveness check' },
+        { method: 'POST', path: '/api/v1/auth/login', auth: 'Public', desc: 'JWT + refresh session + TOTP MFA authentication' },
+        { method: 'GET', path: '/api/v1/people/students/my-children', auth: 'PARENT', desc: 'Parent-scoped sibling wards list' },
+        { method: 'POST', path: '/api/v1/attendance/sessions', auth: 'TEACHER/ADMIN', desc: 'Upsert daily register + audit corrections + alerts' },
+        { method: 'POST', path: '/api/v1/exams/:examId/publish', auth: 'ADMIN/PRINCIPAL', desc: 'Generate report cards & notify guardians' },
+        { method: 'POST', path: '/api/v1/finance/payments/initiate', auth: 'PARENT/ACCOUNTS', desc: 'Create idempotent TEST_RAZORPAY order' },
+        { method: 'POST', path: '/api/v1/finance/payments/verify', auth: 'PARENT/ACCOUNTS', desc: 'HMAC-SHA256 verification + immutable receipt' },
+        { method: 'GET', path: '/api/v1/analytics/management-dashboard', auth: 'reports.read', desc: 'Live executive KPIs & chart series' },
+        { method: 'GET', path: '/api/v1/analytics/dev-console', auth: 'SUPER_ADMIN', desc: 'Runtime telemetry, DB counts, RBAC matrix, logs' },
+        { method: 'GET', path: '/api/v1/institution/tenants', auth: 'SUPER_ADMIN', desc: 'Multi-tenant SaaS institution registry' },
+      ],
+    };
+  }
+
+  @Delete('dev-console/sessions/:sessionId')
+  @RequirePermissions(PERMISSIONS.SUPER_ADMIN_ALL)
+  async revokeAnySession(@CurrentUser() user: AuthUser, @Param('sessionId') sessionId: string) {
+    await this.prisma.session.update({ where: { id: sessionId }, data: { revokedAt: new Date() } });
+    await this.audit.log({
+      institutionId: user.institutionId,
+      actorId: user.id,
+      action: 'SESSION_FORCE_REVOKED',
+      entityType: 'Session',
+      entityId: sessionId,
+    });
+    return { revoked: true };
   }
 
   @Get('export/students-csv')
